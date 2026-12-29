@@ -1,0 +1,1279 @@
+/* ==========================================================================
+   Geloma Labs — Design System & Shared Stylesheet
+   Plain CSS · Zero JavaScript · Zero External Fonts · Zero Trackers
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Geloma Labs Core Palette — Deep Pine & Warm Paper */
+  --gl-pine-900: #0d2624;
+  --gl-pine-800: #143a37;
+  --gl-pine-700: #1e504b;
+  --gl-pine-600: #2f6b64;
+  --gl-pine-200: #bfd1c9;
+  --gl-pine-100: #e4ede9;
+  --gl-pine-050: #f1f6f3;
+
+  --gl-paper: #fafbf8;
+  --gl-surface: #ffffff;
+  --gl-border: #d4dfd9;
+  --gl-border-strong: #9eb5aa;
+
+  --gl-ink: #143a37;
+  --gl-ink-muted: #455b58;   /* ~7.0:1 on #fafbf8 */
+  --gl-ink-subtle: #576e6a;  /* ~5.26:1 on #fafbf8 */
+
+  --gl-gold-500: #e0b054;
+  --gl-gold-600: #b87b18;    /* high-visibility focus ring */
+  --gl-gold-100: #faf1df;
+
+  --gl-on-dark: #f4f8f5;
+  --gl-on-dark-muted: #c7d7d0;
+
+  /* TenderTurns Product Palette — Calm Terracotta & Soft Sage */
+  --tt-accent: #c46543;
+  --tt-accent-dark: #8c3d22; /* ~6.73:1 on #fbf1ec and ~7.48:1 on #ffffff */
+  --tt-sage: #2f6b64;
+  --tt-soft: #fbf1ec;
+  --tt-soft-alt: #f6e7df;
+  --tt-border: #e6c9bc;
+  --tt-badge-bg: #f6e2d8;
+  --tt-badge-ink: #7f351c;
+
+  /* Default Active Product Token Scope (overridden by .product-* classes) */
+  --product-accent: var(--gl-pine-600);
+  --product-accent-dark: var(--gl-pine-800);
+  --product-soft: var(--gl-pine-050);
+  --product-border: var(--gl-border);
+  --product-badge-bg: var(--gl-pine-100);
+  --product-badge-ink: var(--gl-pine-800);
+
+  /* Watermark Matrix Tokens — adjust size, opacity, or toggle globally */
+  --wm-display: block;            /* set to "none" to turn off watermarks */
+  --wm-tile-size: 200px 200px;    /* repeat size of staggered 2x2 icon tile */
+  --wm-opacity-light: 0.04;       /* #143a37 matrix on light paper surfaces */
+  --wm-opacity-dark: 0.055;       /* #c8e2d8 matrix on dark pine surfaces */
+  --wm-opacity-product: 0.035;    /* #8c3d22 matrix on TenderTurns hero */
+
+  /* Typography — 100% Privacy-First Local System Stacks */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing & Shape Scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: clamp(3rem, 6vw, 5.25rem);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 3px rgba(13, 38, 36, 0.05), 0 1px 2px rgba(13, 38, 36, 0.03);
+  --shadow-md: 0 10px 28px rgba(13, 38, 36, 0.08), 0 2px 6px rgba(13, 38, 36, 0.04);
+
+  --shell-max: 1120px;
+  --transition-fast: 180ms ease;
+
+  /* Base Document Defaults */
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: 1.65;
+  color: var(--gl-ink);
+  background-color: var(--gl-paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Product Theme Scope: TenderTurns */
+.product-tenderturns {
+  --product-accent: var(--tt-accent);
+  --product-accent-dark: var(--tt-accent-dark);
+  --product-soft: var(--tt-soft);
+  --product-border: var(--tt-border);
+  --product-badge-bg: var(--tt-badge-bg);
+  --product-badge-ink: var(--tt-badge-ink);
+}
+
+/* --------------------------------------------------------------------------
+   2. Base Reset, Watermark Layer & Accessibility
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--gl-paper);
+  color: var(--gl-ink);
+}
+
+/* Subtle repeating shield-G-spark icon matrix on page background */
+body::before {
+  content: "";
+  display: var(--wm-display);
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("assets/watermark-tile-light.png");
+  background-repeat: repeat;
+  background-size: var(--wm-tile-size);
+  opacity: var(--wm-opacity-light);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1.5px;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gl-gold-600);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--gl-pine-800);
+  color: var(--gl-on-dark);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Layout Shell & Typography
+   -------------------------------------------------------------------------- */
+.shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.section {
+  padding-block: var(--space-xl);
+}
+
+.section-tight {
+  padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.section-head {
+  max-width: 44rem;
+  margin-bottom: var(--space-lg);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--gl-ink);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5.4vw, 4.65rem);
+  margin-bottom: 1.25rem;
+}
+
+h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gl-pine-600);
+}
+
+h2 {
+  font-size: clamp(1.85rem, 3.3vw, 2.65rem);
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.65rem;
+  color: var(--gl-ink);
+}
+
+p {
+  max-width: 70ch;
+  color: var(--gl-ink-muted);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.lead {
+  font-size: clamp(1.08rem, 1.9vw, 1.32rem);
+  line-height: 1.56;
+  max-width: 50ch;
+  color: var(--gl-ink-muted);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--gl-pine-600);
+  margin: 0 0 0.9rem;
+}
+
+.product-tenderturns .eyebrow-product {
+  color: var(--product-accent-dark);
+}
+
+/* --------------------------------------------------------------------------
+   4. Buttons, Badges & Links
+   -------------------------------------------------------------------------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.45rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--gl-pine-800);
+  background-color: var(--gl-pine-800);
+  color: var(--gl-on-dark);
+  font-weight: 600;
+  font-size: 0.97rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.button:hover {
+  background-color: var(--gl-pine-700);
+  border-color: var(--gl-pine-700);
+}
+
+.button-secondary {
+  background-color: var(--gl-surface);
+  color: var(--gl-ink);
+  border-color: var(--gl-border-strong);
+}
+
+.button-secondary:hover {
+  background-color: var(--gl-pine-100);
+  border-color: var(--gl-pine-700);
+}
+
+.button-product {
+  background-color: var(--product-accent-dark);
+  border-color: var(--product-accent-dark);
+  color: #ffffff;
+}
+
+.button-product:hover {
+  background-color: #702f19;
+  border-color: #702f19;
+}
+
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 650;
+  color: var(--gl-pine-800);
+  text-decoration: underline;
+  text-decoration-color: var(--gl-pine-200);
+}
+
+.textlink:hover {
+  color: var(--gl-pine-600);
+  text-decoration-color: currentColor;
+}
+
+.textlink-product {
+  color: var(--product-accent-dark);
+  text-decoration-color: var(--product-border);
+}
+
+.textlink-product:hover {
+  color: var(--product-accent-dark);
+  text-decoration-color: currentColor;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  background-color: var(--product-badge-bg);
+  color: var(--product-badge-ink);
+  border: 1px solid var(--product-border);
+}
+
+.badge-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--product-accent);
+  flex-shrink: 0;
+}
+
+.badge-neutral {
+  background-color: var(--gl-pine-100);
+  color: var(--gl-pine-800);
+  border-color: var(--gl-border);
+}
+
+/* --------------------------------------------------------------------------
+   5. Header & Navigation
+   -------------------------------------------------------------------------- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(250, 251, 248, 0.96);
+  border-bottom: 1px solid var(--gl-border);
+  backdrop-filter: blur(8px);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  min-height: 78px;
+  flex-wrap: wrap;
+  padding-block: 0.7rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-lockup {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2.6vw, 1.85rem);
+  flex-wrap: wrap;
+}
+
+.primary-nav a {
+  font-size: 0.95rem;
+  font-weight: 550;
+  text-decoration: none;
+  padding: 0.4rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--gl-ink-muted);
+}
+
+.primary-nav a:hover {
+  color: var(--gl-ink);
+  border-bottom-color: var(--gl-border-strong);
+}
+
+.primary-nav a[aria-current="page"] {
+  color: var(--gl-ink);
+  font-weight: 700;
+  border-bottom-color: var(--gl-pine-800);
+}
+
+.product-tenderturns .primary-nav a[aria-current="page"] {
+  border-bottom-color: var(--product-accent);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--gl-ink-subtle);
+  margin-bottom: 1.25rem;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+  color: var(--gl-ink-muted);
+}
+
+.breadcrumb a:hover {
+  color: var(--gl-ink);
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   6. Home Hero (with subtle watermark matrix)
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(241, 246, 243, 0.92) 0%, rgba(231, 240, 235, 0.94) 100%);
+  border-bottom: 1px solid var(--gl-border);
+  padding-block: clamp(3.25rem, 7vw, 6rem);
+}
+
+.hero::before {
+  content: "";
+  display: var(--wm-display);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("assets/watermark-tile-light.png");
+  background-repeat: repeat;
+  background-size: var(--wm-tile-size);
+  opacity: var(--wm-opacity-light);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  align-items: center;
+  gap: clamp(2.25rem, 5vw, 4rem);
+}
+
+.hero-art-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  max-width: 390px;
+  width: 100%;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #194540 0%, var(--gl-pine-800) 56%, var(--gl-pine-900) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+/* Dark mint-sage watermark matrix inside dark hero emblem card */
+.hero-art-card::before {
+  content: "";
+  display: var(--wm-display);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("assets/watermark-tile-dark.png");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+  opacity: var(--wm-opacity-dark);
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(224, 176, 84, 0.58);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orbit.one {
+  width: 96%;
+  height: 64%;
+  transform: rotate(-32deg);
+}
+
+.orbit.two {
+  width: 78%;
+  height: 92%;
+  transform: rotate(34deg);
+}
+
+.orbit.three {
+  width: 60%;
+  height: 60%;
+  border-color: rgba(224, 176, 84, 0.42);
+}
+
+.hero-emblem {
+  position: relative;
+  z-index: 1;
+  width: clamp(132px, 16vw, 186px);
+  max-width: 72%;
+  height: auto;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
+}
+
+.hero-art-caption {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: var(--gl-on-dark-muted);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+}
+
+.hero-art-caption strong {
+  display: block;
+  color: var(--gl-on-dark);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. Modular Product Showcase Cards
+   -------------------------------------------------------------------------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  grid-column: span 12;
+  background-color: var(--gl-surface);
+  border: 1px solid var(--product-border);
+  border-top: 4px solid var(--product-accent);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  align-items: start;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.product-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.product-card-compact {
+  grid-column: span 6;
+  grid-template-columns: 72px minmax(0, 1fr);
+  padding: 1.75rem;
+}
+
+.product-card-mark {
+  width: 100%;
+  max-width: 112px;
+  height: auto;
+  border-radius: 20px;
+}
+
+.product-card-body {
+  min-width: 0;
+}
+
+.product-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.product-card h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 0.65rem;
+}
+
+.product-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--gl-border);
+  font-size: 0.88rem;
+  color: var(--gl-ink-subtle);
+}
+
+.product-card-upcoming {
+  grid-column: span 12;
+  background-color: var(--gl-surface);
+  border: 1.5px dashed var(--gl-border-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem clamp(1.5rem, 3.5vw, 2.25rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.product-card-upcoming h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.product-card-upcoming p {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   8. Studio Pillars, Focus Areas & Feature Grids
+   -------------------------------------------------------------------------- */
+.band-soft {
+  position: relative;
+  background-color: rgba(241, 246, 243, 0.88);
+  border-block: 1px solid var(--gl-border);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.pillar-card {
+  background: var(--gl-surface);
+  border: 1px solid var(--gl-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.pillar-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gl-pine-600);
+  margin-bottom: 0.7rem;
+  letter-spacing: 0.06em;
+}
+
+.feature-item {
+  background: var(--gl-surface);
+  border: 1px solid var(--gl-border);
+  border-top: 3px solid var(--gl-border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.product-tenderturns .feature-item {
+  border-top-color: var(--product-accent);
+}
+
+.focus-pill {
+  background: var(--gl-surface);
+  border: 1px solid var(--gl-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.focus-pill h3 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.focus-pill p {
+  font-size: 0.92rem;
+  line-height: 1.52;
+}
+
+/* --------------------------------------------------------------------------
+   9. Product Subpage Hero & Callouts (TenderTurns)
+   -------------------------------------------------------------------------- */
+.product-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.75rem, 6vw, 4.75rem);
+  background: linear-gradient(180deg, rgba(251, 241, 236, 0.94) 0%, rgba(255, 255, 255, 0.96) 100%);
+  border-bottom: 1px solid var(--product-border);
+}
+
+/* Subtle terracotta-tinted Geloma Labs shield watermark on TenderTurns hero */
+.product-tenderturns .product-hero::before {
+  content: "";
+  display: var(--wm-display);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("assets/watermark-tile-tt.png");
+  background-repeat: repeat;
+  background-size: var(--wm-tile-size);
+  opacity: var(--wm-opacity-product);
+}
+
+.product-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.product-hero-mark {
+  width: clamp(96px, 14vw, 152px);
+  height: auto;
+  border-radius: 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.product-hero h1 {
+  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  margin-bottom: 0.9rem;
+}
+
+.callout-panel {
+  background-color: var(--gl-surface);
+  border: 1px solid var(--gl-border);
+  border-left: 4px solid var(--product-accent);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.callout-panel h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  margin-bottom: 0.75rem;
+}
+
+.notice-box {
+  background-color: var(--product-soft);
+  border: 1px solid var(--product-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.75rem;
+}
+
+.notice-box h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  margin-bottom: 0.7rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. Legal / Privacy Policy Layout (Bilingual EN/ES)
+   -------------------------------------------------------------------------- */
+.legal-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.75rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.legal-sidebar {
+  position: sticky;
+  top: 96px;
+}
+
+.lang-switch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.75rem;
+}
+
+.lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--product-border);
+  background-color: var(--gl-surface);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--gl-ink);
+}
+
+.lang-switch a:hover {
+  background-color: var(--product-soft);
+  border-color: var(--product-accent);
+}
+
+.legal-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 1.25rem 0 1.75rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--gl-border);
+  font-size: 0.86rem;
+}
+
+.legal-toc a {
+  text-decoration: none;
+  color: var(--gl-ink-subtle);
+}
+
+.legal-toc a:hover {
+  color: var(--product-accent-dark);
+  text-decoration: underline;
+}
+
+.legal {
+  min-width: 0;
+}
+
+.legal-card {
+  background: var(--gl-surface);
+  border: 1px solid var(--gl-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.legal h2 {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  margin-bottom: 0.5rem;
+}
+
+.legal h3 {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--gl-border);
+  font-size: 1.12rem;
+  color: var(--gl-ink);
+}
+
+.legal p {
+  max-width: 72ch;
+}
+
+.meta {
+  font-size: 0.9rem;
+  color: var(--gl-ink-subtle);
+}
+
+.meta-pill {
+  display: inline-block;
+  margin-bottom: 1.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--product-soft);
+  border: 1px solid var(--product-border);
+  color: var(--product-badge-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.translated {
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 2px solid var(--product-border);
+}
+
+/* --------------------------------------------------------------------------
+   11. Support Page (Bilingual EN/ES)
+   -------------------------------------------------------------------------- */
+.support {
+  max-width: 840px;
+}
+
+.support-card {
+  background: var(--gl-surface);
+  border: 1px solid var(--gl-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.support h1 {
+  font-size: clamp(2.35rem, 4.8vw, 3.75rem);
+  margin-bottom: 0.9rem;
+}
+
+.contact-card {
+  background-color: var(--product-soft);
+  border: 1px solid var(--product-border);
+  border-left: 4px solid var(--product-accent);
+  border-radius: var(--radius-md);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  margin: 2rem 0 2.75rem;
+}
+
+.contact-card h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.55rem;
+}
+
+.email-link {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--product-accent-dark);
+  overflow-wrap: anywhere;
+}
+
+.faq-list {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--gl-border);
+}
+
+details {
+  border-bottom: 1px solid var(--gl-border);
+  padding-block: 0.25rem;
+}
+
+summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 0;
+  font-weight: 650;
+  color: var(--gl-ink);
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--product-accent-dark);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+details p {
+  margin: 0 0 1.1rem;
+  color: var(--gl-ink-muted);
+  max-width: 68ch;
+}
+
+/* --------------------------------------------------------------------------
+   12. Footer (with subtle dark watermark matrix)
+   -------------------------------------------------------------------------- */
+footer {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background-color: var(--gl-pine-900);
+  color: var(--gl-on-dark);
+  margin-top: auto;
+}
+
+footer::before {
+  content: "";
+  display: var(--wm-display);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("assets/watermark-tile-dark.png");
+  background-repeat: repeat;
+  background-size: var(--wm-tile-size);
+  opacity: var(--wm-opacity-dark);
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem 3rem;
+  padding-block: 2.75rem 2.25rem;
+  flex-wrap: wrap;
+}
+
+.foot-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.foot-lockup {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.foot p {
+  color: var(--gl-on-dark-muted);
+  font-size: 0.92rem;
+  margin: 0.7rem 0 0.35rem;
+}
+
+.foot small {
+  display: block;
+  font-size: 0.84rem;
+  color: #a9bdb5;
+}
+
+.foot-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 3rem;
+}
+
+.foot-col h3 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gl-gold-500);
+  margin-bottom: 0.75rem;
+}
+
+.foot-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.foot-col a {
+  color: var(--gl-on-dark-muted);
+  font-size: 0.93rem;
+  text-decoration: none;
+}
+
+.foot-col a:hover {
+  color: var(--gl-on-dark);
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   13. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-card-compact {
+    grid-column: span 12;
+  }
+
+  .legal-layout {
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 740px) {
+  .hero-grid,
+  .product-hero-grid,
+  .grid-3,
+  .legal-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art-card {
+    max-width: 280px;
+    aspect-ratio: 1 / 1;
+    padding: clamp(1rem, 5vw, 2rem);
+    gap: 0.75rem;
+  }
+
+  .product-hero-mark {
+    order: -1;
+    width: 84px;
+    border-radius: 20px;
+  }
+
+  .product-card {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .product-card-mark {
+    width: 72px;
+    border-radius: 16px;
+  }
+
+  .brand-lockup {
+    height: 38px;
+  }
+
+  .nav {
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .primary-nav {
+    width: 100%;
+    gap: 0.75rem 1.35rem;
+  }
+
+  .legal-sidebar {
+    position: static;
+  }
+
+  .lang-switch {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .legal-toc {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .legal-card,
+  .support-card {
+    padding: 1.35rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Motion & Print Preferences
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body::before,
+  .hero::before,
+  .hero-art-card::before,
+  .product-hero::before,
+  footer::before,
+  .top,
+  .skip,
+  .legal-sidebar,
+  footer {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .legal-layout {
+    display: block;
+    padding: 0;
+  }
+
+  .legal-card,
+  .support-card {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+}

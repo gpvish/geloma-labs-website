@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 112" width="180" height="112" role="img" aria-label="Geloma Labs">
+  <g transform="translate(62, 4)">
+    <rect width="56" height="56" rx="14" fill="#143A37"/>
+    <path d="M 38.3 17.6 A 14.7 14.7 0 1 0 42.7 28.5" fill="none" stroke="#F4F8F5" stroke-width="5.8" stroke-linecap="round"/>
+    <line x1="29" y1="28.5" x2="42.7" y2="28.5" stroke="#E0B054" stroke-width="5.8" stroke-linecap="round"/>
+    <circle cx="39.9" cy="16.1" r="3" fill="#E0B054"/>
+  </g>
+  <text x="90" y="92" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="22" letter-spacing="-0.5">
+    <tspan font-weight="700" fill="#143A37">Geloma</tspan>
+    <tspan font-weight="500" fill="#2F6B64" dx="4">Labs</tspan>
+  </text>
+</svg>
